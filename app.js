@@ -921,8 +921,8 @@ const siteData = {
       ],
     },
     {
-      title: "APSIPA 2026",
-      description: "APSIPA 2026 project resources and source code.",
+      title: "SDVED-TDA dataset & related resources",
+      description: "project resources including SDVED-TDA datset, checkpoint, source code, paper citation note etc...",
       links: [
         {
           label: "GitHub repository",
