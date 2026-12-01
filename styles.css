@@ -317,12 +317,12 @@ input {
 
 .intro-copy {
   display: grid;
-  gap: 24px;
+  gap: 30px;
 }
 
-.intro-pair {
+.intro-language {
   display: grid;
-  gap: 7px;
+  gap: 18px;
 }
 
 .intro-copy p {
@@ -331,7 +331,7 @@ input {
   font-size: 1.04rem;
 }
 
-.intro-copy .intro-en {
+.intro-copy .intro-en p {
   color: var(--muted);
   font-size: 0.96rem;
 }

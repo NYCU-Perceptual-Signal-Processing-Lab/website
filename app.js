@@ -1037,16 +1037,12 @@ function renderHome() {
     <section class="section">
       <div class="section-inner intro-grid">
         <div class="intro-copy">
-          ${siteData.intro
-            .map(
-              (paragraph) => `
-                <div class="intro-pair">
-                  <p>${escapeHtml(paragraph.zh)}</p>
-                  <p class="intro-en" lang="en">${escapeHtml(paragraph.en)}</p>
-                </div>
-              `,
-            )
-            .join("")}
+          <div class="intro-language">
+            ${siteData.intro.map((paragraph) => `<p>${escapeHtml(paragraph.zh)}</p>`).join("")}
+          </div>
+          <div class="intro-language intro-en" lang="en">
+            ${siteData.intro.map((paragraph) => `<p>${escapeHtml(paragraph.en)}</p>`).join("")}
+          </div>
         </div>
         <ul class="focus-list">
           ${siteData.focus
