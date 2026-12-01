@@ -14,9 +14,18 @@ const siteData = {
     email: "percept711@gmail.com",
   },
   intro: [
-    "我們的團隊由一群熱愛科學、專業領域的專家組成，並擁有豐富的經驗和卓越的專業知識。",
-    "我們的研究項目涵蓋了語音識別算法、語音合成技術、語音增強方法等多個方面。我們以解決實際問題為導向，並努力將我們的研究成果轉化為實際應用，以促進語音技術的發展和社會進步。",
-    "在本網站上，您可以了解更多關於我們的研究項目、成果發表、團隊成員等詳細信息。我們也歡迎與您合作，如果您對我們的研究領域感興趣或有任何問題，請隨時與我們聯繫。",
+    {
+      zh: "我們的團隊由一群熱愛科學、專業領域的專家組成，並擁有豐富的經驗和卓越的專業知識。",
+      en: "Our team brings together researchers who are passionate about science and their fields of expertise, with extensive experience and strong professional knowledge.",
+    },
+    {
+      zh: "我們的研究項目涵蓋了語音識別算法、語音合成技術、語音增強方法等多個方面。我們以解決實際問題為導向，並努力將我們的研究成果轉化為實際應用，以促進語音技術的發展和社會進步。",
+      en: "Our research spans speech recognition, speech synthesis, speech enhancement, and related areas. We focus on real-world problems and translate research outcomes into practical applications that advance speech technology and benefit society.",
+    },
+    {
+      zh: "在本網站上，您可以了解更多關於我們的研究項目、成果發表、團隊成員等詳細信息。我們也歡迎與您合作，如果您對我們的研究領域感興趣或有任何問題，請隨時與我們聯繫。",
+      en: "This website introduces our research topics, publications, and team members. We welcome collaboration; please contact us if you are interested in our work or have any questions.",
+    },
   ],
   focus: [
     {
@@ -937,7 +946,7 @@ const siteData = {
 const pageMeta = {
   home: {
     title: "國立陽明交通大學 感知訊號處理實驗室",
-    subtitle: "National Yang Ming Chiao Tung University Perceptral Signal Processing Lab",
+    subtitle: "National Yang Ming Chiao Tung University Perception Signal Processing Laboratory",
   },
   members: {
     title: "實驗室成員 Members",
@@ -1028,7 +1037,16 @@ function renderHome() {
     <section class="section">
       <div class="section-inner intro-grid">
         <div class="intro-copy">
-          ${siteData.intro.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}
+          ${siteData.intro
+            .map(
+              (paragraph) => `
+                <div class="intro-pair">
+                  <p>${escapeHtml(paragraph.zh)}</p>
+                  <p class="intro-en" lang="en">${escapeHtml(paragraph.en)}</p>
+                </div>
+              `,
+            )
+            .join("")}
         </div>
         <ul class="focus-list">
           ${siteData.focus
@@ -1253,6 +1271,13 @@ function collectSearchItems() {
       title: meta.title,
       text: `${meta.title} ${meta.subtitle}`,
     });
+  });
+
+  items.push({
+    page: "home",
+    type: "About",
+    title: "實驗室介紹 About the Lab",
+    text: siteData.intro.map((paragraph) => `${paragraph.zh} ${paragraph.en}`).join(" "),
   });
 
   siteData.focus.forEach((item) => {
