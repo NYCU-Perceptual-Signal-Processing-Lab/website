@@ -920,6 +920,16 @@ const siteData = {
         },
       ],
     },
+    {
+      title: "APSIPA 2026",
+      description: "APSIPA 2026 project resources and source code.",
+      links: [
+        {
+          label: "GitHub repository",
+          url: "https://github.com/NYCU-Perceptual-Signal-Processing-Lab/APSIPA_2026/tree/main",
+        },
+      ],
+    },
 
   ],
 };
